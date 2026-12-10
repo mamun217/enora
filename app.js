@@ -1,0 +1,69 @@
+function setLanguage(lang){
+
+    document
+        .querySelectorAll('.en, .ja')
+        .forEach(el => {
+
+            el.classList.remove('show');
+            el.classList.remove('show-inline');
+
+        });
+
+    document
+        .querySelectorAll('.lang-btn')
+        .forEach(btn => {
+
+            btn.classList.remove('active-lang');
+
+        });
+
+    document
+        .querySelector(`[data-lang="${lang}"]`)
+        .classList.add('active-lang');
+
+    document
+        .querySelectorAll('.' + lang)
+        .forEach(el => {
+
+            if(el.tagName.toLowerCase() === 'span'){
+                el.classList.add('show-inline');
+            }
+            else{
+                el.classList.add('show');
+            }
+
+        });
+
+    document.documentElement.lang = lang;
+
+    localStorage.setItem(
+        'enora_lang',
+        lang
+    );
+}
+
+document
+    .querySelectorAll('.lang-btn')
+    .forEach(btn => {
+
+        btn.addEventListener('click', () => {
+
+            setLanguage(
+                btn.dataset.lang
+            );
+
+        });
+
+    });
+
+const savedLang =
+localStorage.getItem('enora_lang');
+
+const browserLang =
+navigator.language.startsWith('ja')
+? 'ja'
+: 'en';
+
+setLanguage(
+    savedLang || browserLang
+);
