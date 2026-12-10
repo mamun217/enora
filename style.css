@@ -107,6 +107,7 @@ nav a:hover{
     padding:8px 14px;
     cursor:pointer;
     transition:.25s;
+    text-wrap: nowrap;
 }
 
 .lang-btn.active-lang{
@@ -116,28 +117,67 @@ nav a:hover{
 
 /* Hero */
 
-.hero{
-    padding:100px 0 120px;
+.hero-image{
+    position:relative;
+    min-height:78vh;
+
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(24,39,70,.86),
+            rgba(24,39,70,.72),
+            rgba(184,155,96,.18)
+        ),
+        url('img/mount-fuji.jpg');
+
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+
+    display:flex;
+    align-items:center;
+}
+
+.hero-overlay{
+    width:100%;
+    padding:120px 0;
+}
+
+.hero-content{
     text-align:center;
+    color:white;
 }
 
-.hero-logo{
-    display:block;
-    width:min(420px,80vw);
-    margin:0 auto 35px;
-}
-
-.hero-tagline{
+.hero-kicker{
     color:var(--champagne);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:20px;
     font-weight:600;
-    margin-bottom:18px;
 }
 
-.hero h1{
-    color:var(--navy);
-    font-size:clamp(3rem,6vw,5rem);
-    line-height:1.1;
-    margin-bottom:25px;
+.hero-content h1{
+    font-size:clamp(3rem,6vw,5.8rem);
+    line-height:1.05;
+    margin-bottom:24px;
+    color:white;
+}
+
+.hero-subtitle{
+    max-width:760px;
+    margin:0 auto;
+    font-size:1.2rem;
+    color:rgba(255,255,255,.9);
+}
+
+.hero-secondary{
+    background:transparent;
+    border:1px solid rgba(255,255,255,.4);
+    color:white !important;
+}
+
+.hero-secondary:hover{
+    background:rgba(255,255,255,.08);
 }
 
 .lead{
