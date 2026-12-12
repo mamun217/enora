@@ -25,14 +25,20 @@
 
     <div class="container nav">
 
+        <!-- Logo -->
+
         <div class="brand">
+
             <a href="/">
                 <img
                     src="img/enora-global-horizontal.png"
                     alt="Enora Global"
                     class="brand-logo">
             </a>
+
         </div>
+
+        <!-- Navigation -->
 
         <nav id="mainNav">
 
@@ -61,27 +67,71 @@
                 <span class="ja">お問い合わせ</span>
             </a>
 
+            <!-- Mobile-only language section -->
+
+            <div class="menu-divider"></div>
+
+            <div class="language-section">
+
+                <span class="language-title">
+                    <span class="en">Language</span>
+                    <span class="ja">言語</span>
+                </span>
+
+                <div class="language-buttons">
+
+                    <button
+                        type="button"
+                        class="lang-btn mobile-lang-btn"
+                        data-lang="en">
+                        English
+                    </button>
+
+                    <button
+                        type="button"
+                        class="lang-btn mobile-lang-btn"
+                        data-lang="ja">
+                        日本語
+                    </button>
+
+                </div>
+
+            </div>
+
         </nav>
+
+        <!-- Header Actions -->
 
         <div class="header-actions">
 
-            <div class="lang-switch">
+            <!-- Desktop language switch -->
 
-                <button class="lang-btn active-lang"
-                        data-lang="en">
+            <div class="lang-switch desktop-lang-switch">
+
+                <button
+                    type="button"
+                    class="lang-btn active-lang"
+                    data-lang="en">
                     EN
                 </button>
 
-                <button class="lang-btn"
-                        data-lang="ja">
+                <button
+                    type="button"
+                    class="lang-btn"
+                    data-lang="ja">
                     日本語
                 </button>
 
             </div>
 
-            <button class="menu-toggle"
-                    id="menuToggle"
-                    aria-label="Open Menu">
+            <!-- Mobile hamburger -->
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open Menu"
+                aria-expanded="false">
 
                 <span></span>
                 <span></span>
@@ -402,11 +452,9 @@
 <footer class="footer">
 
     <div class="container">
-
         <small>
             © 2026 Enora Global
         </small>
-
     </div>
 
 </footer>

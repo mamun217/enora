@@ -29,9 +29,14 @@ body{
 
 /* Language Toggle */
 
-.en,
 .ja{
     display:none;
+    font-family:'Noto Sans JP',sans-serif;
+}
+
+.en{
+    display:none;
+    font-family:'Inter',sans-serif;
 }
 
 .show{
@@ -42,77 +47,18 @@ body{
     display:inline;
 }
 
-/* Header */
+/* =========================
+   HEADER
+========================= */
 
 .header{
-    background:#fff;
     position:sticky;
     top:0;
     z-index:1000;
+
+    background:#fff;
+
     border-bottom:1px solid #ececec;
-}
-
-.nav{
-    min-height:82px;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    gap:30px;
-}
-
-.brand{
-    flex-shrink:0;
-}
-
-.brand-logo{
-    height:52px;
-    width:auto;
-    display:block;
-}
-
-#mainNav{
-    flex:1;
-
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    transition:.25s ease;
-}
-
-#mainNav a{
-    text-decoration:none;
-    color:var(--charcoal);
-    font-size:.95rem;
-    transition:.25s;
-    position:relative;
-    min-height:56px;
-    display:flex;
-    align-items:center;
-}
-
-#mainNav a:hover{
-    color:var(--champagne);
-}
-
-#mainNav a:hover::after{
-    content:'';
-
-    position:absolute;
-    left:0;
-    bottom:-8px;
-
-    width:100%;
-    height:2px;
-
-    background:var(--champagne);
-}
-
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:12px;
 }
 
 .header-scrolled{
@@ -120,39 +66,149 @@ body{
     0 6px 20px rgba(0,0,0,.08);
 }
 
-.lang-switch{
+.nav{
     display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    min-height:82px;
+
+    gap:24px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.brand{
+    flex-shrink:0;
+}
+
+.brand a{
+    display:flex;
+    align-items:center;
+}
+
+.brand-logo{
+    display:block;
+    height:52px;
+    width:auto;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+#mainNav{
+    display:flex;
+    align-items:center;
+    flex:1;
+    justify-content:flex-end;
+    gap:30px;
+}
+
+#mainNav a{
+    text-decoration:none;
+
+    color:var(--charcoal);
+
+    font-size:.95rem;
+
+    transition:.25s;
+}
+
+#mainNav a:hover{
+    color:var(--champagne);
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    flex-shrink:0;
+}
+
+/* =========================
+   DESKTOP LANGUAGE
+========================= */
+
+.desktop-lang-switch{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
     gap:8px;
 }
 
+.desktop-lang-switch .lang-btn{
+    white-space:nowrap;
+    min-width:72px;
+}
+
+/* =========================
+   LANGUAGE BUTTONS
+========================= */
+
 .lang-btn{
+    font-family:'Inter','Noto Sans JP',sans-serif;
+    
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    height:40px;
+    min-width:72px;
+
+    padding:0 14px;
+
     border:1px solid var(--navy);
-    background:white;
+
+    background:#fff;
     color:var(--navy);
-    padding:8px 14px;
+
+    font-size:.9rem;
+    line-height:1;
+
     cursor:pointer;
-    text-wrap: nowrap;
+
+    transition:.25s;
+}
+
+.lang-btn:hover{
+    background:var(--navy);
+    color:#fff;
 }
 
 .lang-btn.active-lang{
     background:var(--navy);
-    color:white;
+    color:#fff;
 }
+
+/* =========================
+   HAMBURGER
+========================= */
 
 .menu-toggle{
     display:none;
 
-    background:none;
-    border:none;
-
     width:42px;
     height:42px;
+
+    padding:0;
+
+    border:none;
+    background:none;
 
     cursor:pointer;
 }
 
 .menu-toggle span{
     display:block;
+
     width:22px;
     height:2px;
 
@@ -160,7 +216,40 @@ body{
 
     background:var(--navy);
 
-    transition:.3s;
+    transition:.25s;
+}
+
+/* =========================
+   MOBILE MENU ELEMENTS
+========================= */
+
+.menu-divider{
+    display:none;
+}
+
+.language-section{
+    display:none;
+}
+
+.language-title{
+    display:block;
+
+    margin-bottom:12px;
+
+    color:var(--champagne);
+
+    font-weight:600;
+}
+
+.language-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.language-buttons .lang-btn{
+    width:100%;
+    text-align:left;
 }
 
 /* Hero */
@@ -188,20 +277,12 @@ body{
 
 .hero-overlay{
     width:100%;
-    padding:120px 0;
+    padding:150px 0;
 }
 
 .hero-content{
     text-align:center;
     color:white;
-}
-
-.hero-kicker{
-    color:var(--champagne);
-    letter-spacing:3px;
-    text-transform:uppercase;
-    margin-bottom:20px;
-    font-weight:600;
 }
 
 .hero-content h1{
@@ -226,12 +307,6 @@ body{
 
 .hero-secondary:hover{
     background:rgba(255,255,255,.08);
-}
-
-.lead{
-    max-width:750px;
-    margin:auto;
-    font-size:1.1rem;
 }
 
 .hero-buttons{
@@ -342,6 +417,9 @@ body{
 }
 
 .news-card{
+    display:flex;
+    flex-direction:column;
+    height:100%;
     background:var(--ivory);
     padding:28px;
     border-top:4px solid var(--champagne);
@@ -401,7 +479,7 @@ textarea{
     resize:vertical;
 }
 
-button{
+.contact button{
     width:100%;
     padding:16px;
     border:none;
@@ -429,7 +507,9 @@ button{
     margin-bottom:12px;
 }
 
-/* Responsive */
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:900px){
 
@@ -441,12 +521,18 @@ button{
         height:42px;
     }
 
+    .desktop-lang-switch{
+        display:none;
+    }
+
     .menu-toggle{
         display:block;
     }
 
     #mainNav{
-
+        max-height:calc(100vh - 72px);
+        overflow-y:auto;
+        
         position:absolute;
 
         top:72px;
@@ -455,8 +541,11 @@ button{
 
         display:none;
         flex-direction:column;
+        align-items:flex-start;
 
-        background:white;
+        background:#fff;
+
+        gap:0;
 
         border-top:1px solid #eee;
         border-bottom:1px solid #eee;
@@ -464,7 +553,7 @@ button{
         box-shadow:
         0 12px 24px rgba(0,0,0,.08);
 
-        gap:0;
+        z-index:999;
     }
 
     #mainNav.open{
@@ -472,8 +561,30 @@ button{
     }
 
     #mainNav a{
+        width:100%;
+
         padding:18px 24px;
+
         border-bottom:1px solid #f2f2f2;
+    }
+
+    .menu-divider{
+        display:block;
+
+        width:100%;
+        height:1px;
+
+        background:#ececec;
+
+        margin:8px 0;
+    }
+
+    .language-section{
+        display:block;
+
+        width:100%;
+
+        padding:20px 24px;
     }
 
 }
@@ -484,22 +595,18 @@ button{
         height:36px;
     }
 
-    .hero-logo{
-        width:min(320px,90vw);
-    }
-
     nav{
         gap:14px;
         font-size:.9rem;
     }
 
-    .hero h1{
-        font-size:2.4rem;
-    }
-
     .section,
     .contact{
         padding:70px 0;
+    }
+
+    .hero-content h1{
+        font-size:2.4rem;
     }
 
 }

@@ -18,8 +18,12 @@ function setLanguage(lang){
         });
 
     document
-        .querySelector(`[data-lang="${lang}"]`)
-        .classList.add('active-lang');
+        .querySelectorAll(`[data-lang="${lang}"]`)
+        .forEach(btn => {
+
+            btn.classList.add('active-lang');
+
+        });
 
     document
         .querySelectorAll('.' + lang)
