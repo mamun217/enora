@@ -48,51 +48,53 @@ body{
     background:#fff;
     position:sticky;
     top:0;
-    z-index:100;
-    border-bottom:1px solid #e5e5e5;
+    z-index:1000;
+    border-bottom:1px solid #ececec;
 }
 
 .nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
     min-height:82px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
     gap:30px;
 }
 
 .brand{
-    display:flex;
-    align-items:center;
     flex-shrink:0;
 }
 
-.brand a{
-    display:flex;
-    align-items:center;
-}
-
 .brand-logo{
-    display:block;
-    width:auto;
     height:52px;
+    width:auto;
+    display:block;
 }
 
-nav{
+#mainNav{
+    flex:1;
+
     display:flex;
     justify-content:center;
-    flex:1;
-    gap:28px;
+    gap:30px;
 }
 
-nav a{
+#mainNav a{
     text-decoration:none;
     color:var(--charcoal);
     font-size:.95rem;
-    transition:.2s;
+    transition:.25s;
 }
 
-nav a:hover{
+#mainNav a:hover{
     color:var(--champagne);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
 .lang-switch{
@@ -106,13 +108,35 @@ nav a:hover{
     color:var(--navy);
     padding:8px 14px;
     cursor:pointer;
-    transition:.25s;
-    text-wrap: nowrap;
 }
 
 .lang-btn.active-lang{
     background:var(--navy);
     color:white;
+}
+
+.menu-toggle{
+    display:none;
+
+    background:none;
+    border:none;
+
+    width:42px;
+    height:42px;
+
+    cursor:pointer;
+}
+
+.menu-toggle span{
+    display:block;
+    width:22px;
+    height:2px;
+
+    margin:5px auto;
+
+    background:var(--navy);
+
+    transition:.3s;
 }
 
 /* Hero */
@@ -383,26 +407,49 @@ button{
 
 /* Responsive */
 
-@media (max-width:900px){
+@media(max-width:900px){
 
     .nav{
-        flex-direction:column;
-        padding:18px 0;
-        gap:18px;
+        min-height:72px;
     }
 
     .brand-logo{
         height:42px;
     }
 
-    nav{
-        flex-wrap:wrap;
-        justify-content:center;
-        gap:18px;
+    .menu-toggle{
+        display:block;
     }
 
-    .contact-grid{
-        grid-template-columns:1fr;
+    #mainNav{
+
+        position:absolute;
+
+        top:72px;
+        left:0;
+        right:0;
+
+        display:none;
+        flex-direction:column;
+
+        background:white;
+
+        border-top:1px solid #eee;
+        border-bottom:1px solid #eee;
+
+        box-shadow:
+        0 12px 24px rgba(0,0,0,.08);
+
+        gap:0;
+    }
+
+    #mainNav.open{
+        display:flex;
+    }
+
+    #mainNav a{
+        padding:18px 24px;
+        border-bottom:1px solid #f2f2f2;
     }
 
 }
