@@ -78,6 +78,7 @@ body{
     display:flex;
     justify-content:center;
     gap:30px;
+    transition:.25s ease;
 }
 
 #mainNav a{
@@ -85,16 +86,38 @@ body{
     color:var(--charcoal);
     font-size:.95rem;
     transition:.25s;
+    position:relative;
+    min-height:56px;
+    display:flex;
+    align-items:center;
 }
 
 #mainNav a:hover{
     color:var(--champagne);
 }
 
+#mainNav a:hover::after{
+    content:'';
+
+    position:absolute;
+    left:0;
+    bottom:-8px;
+
+    width:100%;
+    height:2px;
+
+    background:var(--champagne);
+}
+
 .header-actions{
     display:flex;
     align-items:center;
     gap:12px;
+}
+
+.header-scrolled{
+    box-shadow:
+    0 6px 20px rgba(0,0,0,.08);
 }
 
 .lang-switch{
@@ -108,6 +131,7 @@ body{
     color:var(--navy);
     padding:8px 14px;
     cursor:pointer;
+    text-wrap: nowrap;
 }
 
 .lang-btn.active-lang{
