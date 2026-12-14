@@ -606,6 +606,24 @@ body{
     margin-bottom:12px;
 }
 
+.footer-links{
+    margin-bottom:24px;
+}
+
+.footer-links a{
+    color:#fff;
+    text-decoration:none;
+}
+
+.footer-links a:hover{
+    color:var(--champagne);
+}
+
+.footer-divider{
+    margin:0 10px;
+    opacity:.6;
+}
+
 /* =========================
    MOBILE
 ========================= */
@@ -710,4 +728,42 @@ body{
         height:48px;
         border-radius:10px;
     }
+}
+
+/* =========================
+   Legal pages
+========================= */
+
+.legal-page{
+    padding:120px 0;
+}
+
+.legal-container{
+    max-width:900px;
+}
+
+.legal-header{
+    margin-bottom:60px;
+}
+
+.legal-header h1{
+    color:var(--navy);
+    margin-bottom:16px;
+}
+
+.legal-header p{
+    color:#666;
+}
+
+.legal-section{
+    margin-bottom:48px;
+}
+
+.legal-section h2{
+    color:var(--navy);
+    margin-bottom:14px;
+}
+
+.legal-section p{
+    margin-bottom:12px;
 }
