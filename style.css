@@ -194,29 +194,38 @@ body{
 
 .menu-toggle{
     display:none;
-
     width:42px;
     height:42px;
-
     padding:0;
-
     border:none;
     background:none;
-
     cursor:pointer;
+    position:relative;
 }
 
 .menu-toggle span{
     display:block;
-
     width:22px;
     height:2px;
-
     margin:5px auto;
-
     background:var(--navy);
+    transition:all .25s ease;
+}
 
-    transition:.25s;
+.menu-toggle.open span:nth-child(1){
+    transform:
+        translateY(7px)
+        rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2){
+    opacity:0;
+}
+
+.menu-toggle.open span:nth-child(3){
+    transform:
+        translateY(-7px)
+        rotate(-45deg);
 }
 
 /* =========================
@@ -652,10 +661,9 @@ body{
 
     #mainNav a{
         width:100%;
-
-        padding:18px 24px;
-
+        padding:12px 24px;
         border-bottom:1px solid #f2f2f2;
+        font-size:.95rem;
     }
 
     .menu-divider{
@@ -671,10 +679,8 @@ body{
 
     .language-section{
         display:block;
-
         width:100%;
-
-        padding:20px 24px;
+        padding:16px 24px;
     }
 
 }

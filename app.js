@@ -78,22 +78,45 @@ document.getElementById('menuToggle');
 const mainNav =
 document.getElementById('mainNav');
 
-menuToggle.addEventListener('click',()=>{
-
+menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
     mainNav.classList.toggle('open');
+    menuToggle.classList.toggle('open');
+    menuToggle.setAttribute(
+        'aria-expanded',
+        mainNav.classList.contains('open')
+    );
+});
 
+document.addEventListener('click', (event) => {
+    const clickedInsideMenu =
+        mainNav.contains(event.target);
+    const clickedMenuButton =
+        menuToggle.contains(event.target);
+    if(
+        !clickedInsideMenu &&
+        !clickedMenuButton
+    ){
+        mainNav.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+    }
 });
 
 document
 .querySelectorAll('#mainNav a')
-.forEach(link=>{
-
-    link.addEventListener('click',()=>{
-
+.forEach(link => {
+    link.addEventListener('click', () => {
         mainNav.classList.remove('open');
-
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute(
+            'aria-expanded',
+            'false'
+        );
     });
-
 });
 
 window.addEventListener('scroll', () => {
