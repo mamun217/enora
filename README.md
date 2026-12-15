@@ -1,2 +1,5 @@
-# enora
-Basic page for Enora Global G.K.
+# Enora Global
+
+## Overview
+Corporate site of Enora Global G.K.
+

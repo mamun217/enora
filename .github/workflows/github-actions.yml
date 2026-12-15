@@ -1,0 +1,8 @@
+name: Build Site
+run-name: ${{ github.actor }} is building the site
+on: [push]
+jobs:
+  Explore-GitHub-Actions:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."

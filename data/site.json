@@ -1,0 +1,14 @@
+{
+  "companyName": "Enora Global",
+  "homeUrl": "index.html",
+  "year": "2026",
+  "contactEmail": "contact@enoraglobal.co.jp",
+
+  "fav16": "img/favicon-16.png",
+  "fav32": "img/favicon-32.png",
+  "fav48": "img/favicon-48.png",
+  
+  "imgLogo": "img/enora-global-horizontal.png",
+  "cssStyle": "css/style.css",
+  "jsApp": "js/app.js"
+}
