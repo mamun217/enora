@@ -31,21 +31,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-
-
-    # runs-on: ubuntu-latest
-    # permissions:
-    #   contents: read
-    #   pages: write
-    #   id-token: write
-    # environment:
-    #   name: github-pages
-    #   url: ${{ steps.deployment.outputs.url }}
-    # steps:
-    #   - name: Deploy site to GitHub Pages
-    #     uses: lr0pb/deploy-pages@v1
-    #     id: deployment
-    #     with:
-    #       node-version: '26.x'
-    #       build-comand: 'build'
-    #       output-dir: 'dist'
