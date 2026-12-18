@@ -9,6 +9,7 @@
   "fav48": "img/favicon-48.png",
   
   "imgLogo": "img/enora-global-horizontal.png",
+  "imgLogoMobile": "img/enora-global-horizontal-mobile.png",
   "cssStyle": "css/style.css",
   "jsApp": "js/app.js"
 }

@@ -1,24 +1,18 @@
 <header class="header">
-
     <div class="container nav">
-
         <!-- Logo -->
-
         <div class="brand">
-
             <a href="index.html">
-                <img
-                    src="{{imgLogo}}"
-                    alt="{{companyName}}"
-                    class="brand-logo">
+                <picture>
+                    <source media="(width < 960px)" srcset="{{ imgLogoMobile }}">
+                    <source media="(width >= 960px)" srcset="{{ imgLogo }}">
+                    <img src="{{ imgLogo }}" alt="{{ companyName }}">
+                </picture>
             </a>
-
         </div>
 
         <!-- Navigation -->
-
         <nav id="mainNav">
-
             <a href="#about">
                 <span class="en">About</span>
                 <span class="ja">会社概要</span>
